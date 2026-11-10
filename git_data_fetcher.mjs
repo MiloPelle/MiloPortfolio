@@ -260,6 +260,19 @@ const languages_icons = {
   Rust: "logos-rust",
 };
 
+// Languages shown with an image from src/assets/images instead of an Iconify icon.
+const languages_images = {
+  Verilog: "verilog.svg",
+};
+
+// Repos whose languages GitHub detects wrongly. List the languages to show instead.
+const language_overrides = {
+  "fpga-computer": ["Verilog"],
+};
+
+// Repos built with AI help. Each gets a Claude icon next to its languages.
+const ai_assisted_repos = ["GT-Scheduler-ReBorn"];
+
 fetch(baseUrl, {
   method: "POST",
   headers: headers,
@@ -273,15 +286,28 @@ fetch(baseUrl, {
     var newProjects = { data: [] };
     for (var i = 0; i < projects.length; i++) {
       var obj = projects[i];
-      var langobjs = obj["languages"]["nodes"];
+      var langNames =
+        language_overrides[obj["name"]] ||
+        obj["languages"]["nodes"].map((lang) => lang["name"]);
       var newLangobjs = [];
-      for (var j = 0; j < langobjs.length; j++) {
-        if (langobjs[j]["name"] in languages_icons) {
+      for (var j = 0; j < langNames.length; j++) {
+        if (langNames[j] in languages_images) {
           newLangobjs.push({
-            name: langobjs[j]["name"],
-            iconifyClass: languages_icons[langobjs[j]["name"]],
+            name: langNames[j],
+            imagePath: languages_images[langNames[j]],
+          });
+        } else if (langNames[j] in languages_icons) {
+          newLangobjs.push({
+            name: langNames[j],
+            iconifyClass: languages_icons[langNames[j]],
           });
         }
+      }
+      if (ai_assisted_repos.includes(obj["name"])) {
+        newLangobjs.push({
+          name: "AI-assisted with Claude",
+          iconifyClass: "logos:claude-icon",
+        });
       }
       obj["languages"] = newLangobjs;
       newProjects["data"].push(obj);

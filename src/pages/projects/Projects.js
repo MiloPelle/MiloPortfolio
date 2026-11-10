@@ -11,7 +11,9 @@ import {
   projectsHeader,
   publicationsHeader,
   publications,
+  featuredProjects,
 } from "../../portfolio.js";
+import FeaturedProjectCard from "../../components/featuredProjectCard/FeaturedProjectCard";
 import ProjectsData from "../../shared/opensource/projects.json";
 import "./Projects.css";
 import ProjectsImg from "./ProjectsImg";
@@ -49,9 +51,26 @@ class Projects extends Component {
             </div>
           </Fade>
         </div>
+        {/* Featured projects with full write-ups (see featuredProjects in portfolio.js) */}
+        <div className="basic-projects">
+          <h2 className="projects-section-title" style={{ color: theme.text }}>
+            Featured Projects
+          </h2>
+          {featuredProjects.map((project) => (
+            <FeaturedProjectCard
+              key={project.id}
+              project={project}
+              theme={theme}
+            />
+          ))}
+        </div>
+
+        <h2 className="projects-section-title" style={{ color: theme.text }}>
+          Code on GitHub
+        </h2>
         <div className="repo-cards-div-main">
           {ProjectsData.data.map((repo) => {
-            return <GithubRepoCard repo={repo} theme={theme} />;
+            return <GithubRepoCard key={repo.id} repo={repo} theme={theme} />;
           })}
         </div>
         <Button
@@ -63,28 +82,28 @@ class Projects extends Component {
         />
 
         {/* Publications  */}
-        {publications.data.length > 0 ? (
-          <div className="basic-projects">
-            <Fade bottom duration={2000} distance="40px">
-              <div className="publications-heading-div">
-                <div className="publications-heading-text-div">
-                  <h1
-                    className="publications-heading-text"
-                    style={{ color: theme.text }}
-                  >
-                    {publicationsHeader.title}
-                  </h1>
-                  <p
-                    className="projects-header-detail-text subTitle"
-                    style={{ color: theme.secondaryText }}
-                  >
-                    {publicationsHeader["description"]}
-                  </p>
-                </div>
+        <div className="basic-projects">
+          <Fade bottom duration={2000} distance="40px">
+            <div className="publications-heading-div">
+              <div className="publications-heading-text-div">
+                <h1
+                  className="publications-heading-text"
+                  style={{ color: theme.text }}
+                >
+                  {publicationsHeader.title}
+                </h1>
+                <p
+                  className="projects-header-detail-text subTitle"
+                  style={{ color: theme.secondaryText }}
+                >
+                  {publications.data.length > 0
+                    ? publicationsHeader["description"]
+                    : "More publications coming soon!"}
+                </p>
               </div>
-            </Fade>
-          </div>
-        ) : null}
+            </div>
+          </Fade>
+        </div>
 
         <div className="repo-cards-div-main">
           {publications.data.map((pub) => {

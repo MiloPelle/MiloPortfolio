@@ -93,3 +93,9 @@
     justify-content: center;
   }
 }
+
+.greeting-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}

@@ -23,11 +23,19 @@ class ProjectLanguages extends Component {
                     className="software-skill-inline-languages"
                     name={logo.skillName}
                   >
-                    <span
-                      className="iconify"
-                      data-icon={logo.iconifyClass}
-                      data-inline="false"
-                    ></span>
+                    {logo.imagePath ? (
+                      <img
+                        className="language-image"
+                        src={require(`../../assets/images/${logo.imagePath}`)}
+                        alt={logo.name}
+                      />
+                    ) : (
+                      <span
+                        className="iconify"
+                        data-icon={logo.iconifyClass}
+                        data-inline="false"
+                      ></span>
+                    )}
                   </li>
                 </OverlayTrigger>
               );

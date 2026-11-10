@@ -54,6 +54,7 @@ class Contact extends Component {
               </div>
             </div>
           </Fade>
+          {blogSection.link && (
           <Fade bottom duration={1000} distance="40px">
             <div className="blog-heading-div">
               <div className="blog-heading-text-div">
@@ -84,6 +85,8 @@ class Contact extends Component {
               </div>
             </div>
           </Fade>
+          )}
+          {addressSection.subtitle && (
           <Fade bottom duration={1000} distance="40px">
             <div className="address-heading-div">
               <div className="contact-heading-img-div">
@@ -129,6 +132,7 @@ class Contact extends Component {
               </div>
             </div>
           </Fade>
+          )}
         </div>
         <Footer theme={this.props.theme} onToggle={this.props.onToggle} />
         <TopButton theme={this.props.theme} />

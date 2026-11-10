@@ -1,0 +1,78 @@
+.featured-card {
+  display: flex;
+  text-decoration: none;
+  border: 2px solid;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 auto 28px;
+  max-width: 1000px;
+  text-align: left;
+  font-family: "Google Sans Regular";
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.featured-card-img {
+  width: 40%;
+  min-height: 240px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.featured-card-img-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  font-size: 22px;
+  font-family: "Google Sans Medium";
+}
+
+.featured-card-text {
+  padding: 24px 28px;
+}
+
+.featured-card-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.featured-card-text h3 {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
+  font-size: 26px;
+  margin: 10px 0 4px;
+}
+
+.featured-card-date {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.featured-card-text p {
+  line-height: 1.6;
+}
+
+.featured-card-more {
+  font-family: "Google Sans Medium";
+}
+
+@media (max-width: 768px) {
+  .featured-card {
+    flex-direction: column;
+  }
+  .featured-card-img {
+    width: 100%;
+    min-height: 180px;
+    max-height: 220px;
+  }
+}

@@ -1,0 +1,106 @@
+/* Shared styles for the text-heavy pages (About, Career Goals, Project detail) */
+
+.page-title {
+  font-size: 56px;
+  font-weight: 400;
+  font-family: "Google Sans Medium";
+  line-height: 1.1;
+  text-align: center;
+  margin: 50px 0 10px;
+}
+
+.page-subtitle {
+  font-size: 24px;
+  font-family: "Google Sans Regular";
+  text-align: center;
+  margin: 0 0 40px;
+}
+
+.page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 40px 0 20px;
+}
+
+/* About page */
+
+.about-main {
+  width: 100%;
+}
+
+.about-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.about-intro {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.about-photo {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid;
+  flex-shrink: 0;
+}
+
+.about-intro-text {
+  flex: 1;
+}
+
+.about-pitch {
+  margin: 0 0 20px;
+  padding: 20px 24px;
+  border-left: 6px solid;
+  border-radius: 6px;
+  font-size: 20px;
+  line-height: 1.6;
+  font-family: "Google Sans Medium";
+}
+
+.about-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Google Sans Regular";
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.about-story p {
+  font-family: "Google Sans Regular";
+  font-size: 19px;
+  line-height: 1.75;
+  margin: 0 0 22px;
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 34px;
+    margin-top: 20px;
+  }
+  .page-subtitle {
+    font-size: 18px;
+  }
+  .about-intro {
+    flex-direction: column;
+  }
+  .about-photo {
+    width: 180px;
+    height: 180px;
+  }
+  .about-pitch {
+    font-size: 17px;
+  }
+  .about-story p {
+    font-size: 16px;
+  }
+}

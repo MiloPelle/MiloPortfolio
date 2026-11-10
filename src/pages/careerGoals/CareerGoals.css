@@ -1,0 +1,96 @@
+.goals-main {
+  width: 100%;
+}
+
+.goals-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 5%;
+  font-family: "Google Sans Regular";
+}
+
+.goals-vision {
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 24px 30px;
+  margin-bottom: 50px;
+}
+
+.goals-vision h2 {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.goals-vision p {
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.goals-roadmap-title {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.goals-stage {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.goals-marker {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-family: "Google Sans Medium";
+}
+
+.goals-card {
+  flex: 1;
+  border-left: 4px solid;
+  padding: 0 0 0 20px;
+}
+
+.goals-term {
+  margin: 0;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.goals-card h3 {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
+  font-size: 24px;
+  margin: 4px 0 10px;
+}
+
+.goals-card li {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .goals-vision p {
+    font-size: 16px;
+  }
+  .goals-stage {
+    gap: 14px;
+  }
+  .goals-marker {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+  .goals-card li {
+    font-size: 15px;
+  }
+}

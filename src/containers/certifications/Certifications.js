@@ -17,9 +17,20 @@ class Certifications extends Component {
           </Fade>
         </div>
         <div className="certs-body-div">
-          {certifications.certifications.map((cert) => {
-            return <CertificationCard certificate={cert} theme={theme} />;
-          })}
+          {certifications.certifications.length > 0 ? (
+            certifications.certifications.map((cert) => {
+              return <CertificationCard certificate={cert} theme={theme} />;
+            })
+          ) : (
+            <Fade bottom duration={2000} distance="20px">
+              <p
+                className="certs-placeholder"
+                style={{ color: theme.secondaryText }}
+              >
+                More certifications coming soon!
+              </p>
+            </Fade>
+          )}
         </div>
       </div>
     );

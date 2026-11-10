@@ -14,6 +14,12 @@
   font-family: "Google Sans Regular";
 }
 
+.language-image {
+  height: 1em;
+  width: 1em;
+  vertical-align: middle;
+}
+
 @media (max-width: 768px) {
   .software-skill-inline-languages {
     margin-right: 10px;

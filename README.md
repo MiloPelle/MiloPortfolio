@@ -198,9 +198,9 @@ Therefore, this part of portfolio is not customizable. But don't worry we have a
 - Now, go to <a href="/src/pages/resume/Resume.js">/src/pages/resume/Resume.js</a>.
 - In the import section, find:
 ```
-import myResumePdf from "../../assets/docs/Ashutosh_Hathidara_Resume_ML.pdf"
+import myResumePdf from "../../assets/docs/Pelletier_Resume.pdf"
 ```
-- and replace **"Ashutosh_Hathidara_Resume_ML.pdf"** with your resume file name.
+- Replace **"Pelletier_Resume.pdf"** with your resume file name if you use a different file.
 - Launch the project and go to the route `/resume` to view your resume.
 
 # Deployment 📦

@@ -9,6 +9,15 @@ import CloudInfraImg from "./CloudInfraImg";
 import DesignImg from "./DesignImg";
 
 function GetSkillSvg(props) {
+  if (props.imagePath)
+    return (
+      <img
+        className="skills-image"
+        alt={props.alt}
+        style={props.imageStyle}
+        src={require(`../../assets/images/${props.imagePath}`)}
+      />
+    );
   if (props.fileName === "DataScienceImg")
     return <DataScienceImg theme={props.theme} />;
   else if (props.fileName === "FullStackImg")
@@ -32,7 +41,13 @@ class SkillSection extends Component {
                     alt="Ashutosh is Analysing Data"
                     src={require(`../../assets/images/${skill.imagePath}`)}
                   ></img> */}
-                  <GetSkillSvg fileName={skill.fileName} theme={theme} />
+                  <GetSkillSvg
+                    fileName={skill.fileName}
+                    imagePath={skill.imagePath}
+                    imageStyle={skill.imageStyle}
+                    alt={skill.title}
+                    theme={theme}
+                  />
                 </div>
               </Fade>
 

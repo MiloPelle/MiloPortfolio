@@ -20,7 +20,7 @@
 
 .header li a {
   display: block;
-  padding: 20px 20px;
+  padding: 20px 14px;
   /* color: black; */
   text-decoration: none;
 }
@@ -103,7 +103,7 @@
 }
 
 .header .menu-btn:checked ~ .menu {
-  max-height: 370px;
+  max-height: 600px;
 }
 
 .header .menu-btn:checked ~ .menu-icon .navicon {
@@ -123,9 +123,9 @@
   top: 0;
 }
 
-/* 69em = 1104px */
+/* 75em = 1200px */
 
-@media (min-width: 69em) {
+@media (min-width: 75em) {
   .header li {
     float: left;
   }

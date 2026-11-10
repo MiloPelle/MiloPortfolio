@@ -11,6 +11,13 @@
   flex-wrap: wrap;
 }
 
+.certs-placeholder {
+  width: 100%;
+  font-size: 20px;
+  font-family: "Google Sans Regular";
+  text-align: center;
+}
+
 @media (max-width: 1380px) {
   .certs-header {
     font-size: 35px;

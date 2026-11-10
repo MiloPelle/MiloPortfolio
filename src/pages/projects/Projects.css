@@ -115,3 +115,11 @@
     margin-top: 30px;
   }
 }
+
+.projects-section-title {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
+  font-size: 34px;
+  text-align: center;
+  margin: 40px 0 24px;
+}
