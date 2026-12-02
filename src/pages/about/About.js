@@ -51,11 +51,21 @@ class About extends Component {
                 )}
                 <ul className="about-facts">
                   {aboutMe.quickFacts.map((fact) => (
-                    <li key={fact.label} style={{ color: theme.text }}>
-                      <strong>{fact.label}:</strong>{" "}
-                      <span style={{ color: theme.secondaryText }}>
-                        {fact.value}
+                    <li
+                      key={fact.label}
+                      style={{
+                        color: theme.text,
+                        borderColor: theme.imageHighlight,
+                        backgroundColor: theme.highlight + "33",
+                      }}
+                    >
+                      <span
+                        className="about-fact-label"
+                        style={{ color: theme.secondaryText }}
+                      >
+                        {fact.label}
                       </span>
+                      <strong>{fact.value}</strong>
                     </li>
                   ))}
                 </ul>

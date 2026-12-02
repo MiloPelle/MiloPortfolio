@@ -195,4 +195,21 @@ export const materialTealTheme = {
   splashBg: "#05505E",
 };
 
+// Dark counterpart of blueTheme, used by the light/dark toggle in the header.
+export const blueDarkTheme = {
+  body: "#0B1424",
+  text: "#E3EEFF",
+  expTxtColor: "#E3EEFF",
+  highlight: "#1D3557",
+  dark: "#000814",
+  secondaryText: "#8FA6C8",
+  imageHighlight: "#4BA3E3",
+  compImgHighlight: "#1B2A41",
+  jacketColor: "#2E5C9A",
+  headerColor: "#4BA3E355",
+  splashBg: "#0B1424",
+};
+
 export const chosenTheme = blueTheme;
+export const lightTheme = blueTheme;
+export const darkTheme = blueDarkTheme;

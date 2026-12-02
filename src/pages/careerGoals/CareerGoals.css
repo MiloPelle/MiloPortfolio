@@ -3,9 +3,9 @@
 }
 
 .goals-body {
-  max-width: 900px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 5%;
+  padding: 0 4%;
   font-family: "Google Sans Regular";
 }
 
@@ -23,7 +23,7 @@
 }
 
 .goals-vision p {
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.7;
   margin: 0;
 }
@@ -92,5 +92,46 @@
   }
   .goals-card li {
     font-size: 15px;
+  }
+}
+
+/* Desktop: roadmap as a horizontal timeline, three stages side by side */
+@media (min-width: 1025px) {
+  .goals-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: stretch;
+  }
+  .goals-timeline::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    height: 3px;
+    background-color: var(--line-color);
+    opacity: 0.35;
+  }
+  .goals-timeline > * {
+    height: 100%;
+  }
+  .goals-stage {
+    position: relative;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+    margin-bottom: 0;
+  }
+  .goals-card {
+    border-left: none;
+    border-top: 4px solid;
+    border-radius: 10px;
+    background-color: var(--card-tint);
+    padding: 20px 24px 12px;
+  }
+  .goals-card ul {
+    padding-left: 20px;
   }
 }

@@ -48,6 +48,9 @@ html,
 body {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  /* clip (unlike hidden) doesn't make body a scroll container, so
+     position: sticky keeps working; older browsers fall back to hidden */
+  overflow-x: clip;
 }
 body {
   margin: 0;

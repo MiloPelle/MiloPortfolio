@@ -69,7 +69,7 @@
 }
 
 .header .menu-icon .navicon {
-  background: #333;
+  background: currentColor;
   display: block;
   height: 2px;
   position: relative;
@@ -79,7 +79,7 @@
 
 .header .menu-icon .navicon:before,
 .header .menu-icon .navicon:after {
-  background: #333;
+  background: currentColor;
   content: "";
   display: block;
   height: 100%;
@@ -123,9 +123,67 @@
   top: 0;
 }
 
+/* light / dark toggle */
+
+.header .theme-toggle {
+  float: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 12px 4px 0 0;
+  padding: 0;
+  border: 2px solid;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.3s ease;
+}
+
+.header .theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+.header .theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 74.99em) {
+  .header .theme-toggle {
+    width: 36px;
+    height: 36px;
+    margin-top: 14px;
+  }
+  .header .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+  .header .menu-icon {
+    padding: 28px 12px 28px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header .logo {
+    font-size: 1.25em;
+  }
+}
+
 /* 75em = 1200px */
 
 @media (min-width: 75em) {
+  .header .menu {
+    order: 2;
+    margin-left: auto;
+  }
+  .header .theme-toggle {
+    order: 3;
+    float: none;
+    margin: 0 0 0 16px;
+    flex-shrink: 0;
+  }
   .header li {
     float: left;
   }

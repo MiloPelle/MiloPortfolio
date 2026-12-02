@@ -19,7 +19,10 @@ class CareerGoals extends Component {
             <h1 className="page-title" style={{ color: theme.text }}>
               {careerGoals.title}
             </h1>
-            <h3 className="page-subtitle" style={{ color: theme.secondaryText }}>
+            <h3
+              className="page-subtitle"
+              style={{ color: theme.secondaryText }}
+            >
               {careerGoals.subtitle}
             </h3>
           </Fade>
@@ -40,7 +43,10 @@ class CareerGoals extends Component {
           <h2 className="goals-roadmap-title" style={{ color: theme.text }}>
             The Roadmap: Getting From Here to There
           </h2>
-          <div className="goals-timeline">
+          <div
+            className="goals-timeline"
+            style={{ "--line-color": theme.imageHighlight }}
+          >
             {careerGoals.goals.map((goal, i) => (
               <Fade bottom duration={1500} distance="40px" key={goal.term}>
                 <div className="goals-stage">
@@ -55,7 +61,10 @@ class CareerGoals extends Component {
                   </div>
                   <div
                     className="goals-card"
-                    style={{ borderColor: theme.imageHighlight }}
+                    style={{
+                      borderColor: theme.imageHighlight,
+                      "--card-tint": theme.highlight + "33",
+                    }}
                   >
                     <p
                       className="goals-term"

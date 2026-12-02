@@ -31,9 +31,9 @@
 }
 
 .about-body {
-  max-width: 900px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 5%;
+  padding: 0 4%;
 }
 
 .about-intro {
@@ -70,9 +70,31 @@
   list-style: none;
   padding: 0;
   margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
   font-family: "Google Sans Regular";
-  font-size: 17px;
-  line-height: 1.9;
+}
+
+.about-facts li {
+  border-top: 4px solid;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+.about-fact-label {
+  display: block;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.about-facts strong {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
 }
 
 .about-story p {
@@ -80,6 +102,18 @@
   font-size: 19px;
   line-height: 1.75;
   margin: 0 0 22px;
+}
+
+/* Wide screens: story flows in two columns so lines stay readable */
+@media (min-width: 1200px) {
+  .about-story {
+    column-count: 2;
+    column-gap: 64px;
+    margin-top: 16px;
+  }
+  .about-story > * {
+    break-inside: avoid;
+  }
 }
 
 @media (max-width: 768px) {
@@ -102,5 +136,8 @@
   }
   .about-story p {
     font-size: 16px;
+  }
+  .about-facts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

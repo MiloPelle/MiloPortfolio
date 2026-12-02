@@ -25,6 +25,8 @@
   user-select: none;
   width: 2.6rem;
   margin-bottom: 10px;
+  /* faint ring so dark icons (GitHub) stay visible in dark mode */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
 
 /* .facebook i {

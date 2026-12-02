@@ -39,17 +39,23 @@ const aboutMe = {
   pitch: "",
   story: [
     "Since I was young, I have always been interested in how computers work. I remember distinctly attempting to break open devices to see what made the machines work. Every time I did it I was always mesmerized by circuit boards. Ever since then, I have made it my mission to learn how to build these fascinating machines. However, I didn’t have the resources to jumpstart my education on this topic.",
-    "Once I started high school, I could put one more step into my goal by joining my high school’s FIRST robotics team, G3 Robotics (1648). I joined as a freshman and by the end of high school I have spent four years improving the underrepresented electrical team. Eventually, I was elected as the head of the electrical team while becoming a very crucial part of the team. When I joined the team, the wiring was something that we had to remember off the top of our head, which was detrimental to our efficiency on the time. In result, I started planning the robot’s wring in cad & excel and set new standards for how wiring diagrams get updated.",
-    "Outside of robotics, I was at the age where I can recognize the resources around me and start doing personal projects. In 2023 I wrote a Java program that analyzed stocks and pulled live stock data from the web. In 2026, I took my interests in computers a step further by building a desktop. I had to take account picking the parts for my own PC, assembled it, and stress-tested it: CPU and socket compatibility, power budgets, cooling, and cable management.",
-    "My summer jobs I had in high school taught me lessons that are important to my interests but are not directly related. At King of Pops, I learned the importance of cleaning procedures and production efficiency. At Pelle Development, I had trained AI to become accurate at looking at construction bids and estimating costs, it now has an error percent of around 3.5%.",
-    "At Georgia Tech, I could start gaining access to resources that allowed me to start building computers at the lowest levels.  In digital system design I learned how computers work at the transistor level and now I am putting that into practice by building an 8-bit CPU from scratch on an FPGA board, with my own ALU, registers, program counter, and control unit written in Verilog. Once I succeed at Georgia Tech, I plan to pursue a career in computer engineering by landing a job at AMD or Nvidia and possibly contributing to the advancement of computers by being a processor designer.",
+    "Once I started high school, I could put one more step into my goal by joining my high school’s FIRST robotics team, G3 Robotics (1648). I joined as a freshman and by the end of high school I had spent four years improving the underrepresented electrical team. Eventually, I was elected as the head of the electrical team while becoming a very crucial part of the team. When I joined the team, the wiring was something that we had to remember off the top of our head, which was detrimental to our efficiency as a team. As a result, I started planning the robot’s wiring in CAD & Excel and set new standards for how wiring diagrams get updated.",
+    "Outside of robotics, I was at the age where I could recognize the resources around me and start doing personal projects. In 2023 I wrote a Java program that analyzed stocks and pulled live stock data from the web. In 2026, I took my interests in computers a step further by building a desktop. I picked the parts for my own PC, assembled it, and stress-tested it, taking into account CPU and socket compatibility, power budgets, cooling, and cable management.",
+    "The summer jobs I had in high school taught me lessons that are important to my interests but are not directly related. At King of Pops, I learned the importance of cleaning procedures and production efficiency. At Pelle Development, I trained an AI to accurately read construction bids and estimate costs; it now has an error rate of around 3.5%.",
+    "At Georgia Tech, I could start gaining access to resources that allowed me to start building computers at the lowest levels. In digital system design I learned how computers work at the transistor level and now I am putting that into practice by building an 8-bit CPU from scratch on an FPGA board, with my own ALU, registers, program counter, and control unit written in Verilog. Once I succeed at Georgia Tech, I plan to pursue a career in computer engineering by landing a job at AMD or Nvidia and possibly contributing to the advancement of computers by being a processor designer.",
     "Beyond engineering, I have interests in video games, and I am an avid listener to music.",
   ],
   quickFacts: [
     { label: "Major", value: "B.S. Computer Engineering, Georgia Tech" },
     { label: "Hometown", value: "Atlanta, GA" },
-    { label: "Interests", value: "Embedded systems, computer architecture, FPGAs" },
-    { label: "Seeking", value: "Summer 2027 internship or undergraduate research" },
+    {
+      label: "Interests",
+      value: "Embedded systems, computer architecture, FPGAs",
+    },
+    {
+      label: "Seeking",
+      value: "Summer 2027 internship or undergraduate research",
+    },
   ],
 };
 
@@ -111,43 +117,167 @@ const featuredProjects = [
     date: "Fall 2026",
     team: "Milo Pelletier",
     myRole: "Hardware, Embedded Systems, Verilog",
-    tools: ["Verilog", "Tang Nano 20K FPGA"],
+    tools: [
+      "Verilog",
+      "Sipeed Tang Nano 20K FPGA",
+      "Gowin EDA",
+      "Icarus Verilog",
+      "WSL",
+      "VS Code",
+      "Git & GitHub",
+      "HDLBits",
+      "Onshape",
+    ],
     summary:
-      "PLACEHOLDER",
-    cover_image: "", // e.g. "discovery_cover.jpg"
+      "I designed an 8-bit CPU from scratch in Verilog, tested every part in simulation, and ran it on a Tang Nano 20K FPGA, where it runs a counting program on the board's LEDs.",
+    cover_image: "", // e.g. "discovery_cover.jpg" (a photo of the board counting)
     // At least 400 words total across these sections.
     sections: [
       {
         heading: "The Problem",
         paragraphs: [
-          "PLACEHOLDER",
+          "I've always wanted to know how CPUs and GPUs actually work, and for my Discovery Project I wanted to build something, not research or compare products. I thought about a stream deck / macro pad and a PC hardware monitor display, but I kept coming back to designing my own hardware on an FPGA, a chip you can rewire with code.",
+          "My first pitch was big: a 32-bit RISC-V CPU plus a simple GPU that drew text over HDMI, with a terminal so I could type commands from my laptop and see the results on a monitor. The long-term dream was to boot a stripped-down Linux on a CPU I designed myself. I also planned a breadboard I/O panel, measuring the clock with an oscilloscope or logic analyzer, and a 3D-printed enclosure designed in Onshape.",
+          'My peer leader sent that pitch back as it was too ambitious. I hadn\'t written much Verilog yet. So I rescoped to a simple 8-bit CPU modeled on the SAP-1 ("Simple As Possible") educational computer, with UART output as a stretch goal and RISC-V, the GPU, and Linux saved for later. I resubmitted the new pitch in early October. The question became: can I design a working CPU out of individual logic blocks and get it running on real hardware by the end of the semester?',
         ],
       },
       {
         heading: "The Process",
         paragraphs: [
-          "PLACEHOLDER",
+          { type: "subheading", text: "Learning Verilog" },
+          "Before touching the board, I worked through HDLBits problem sets: wires and gates, vectors, module hierarchy, adders, always blocks, case statements, and how to avoid accidentally creating latches. I wrote all my code in VS Code with AI autocomplete turned off, because the point was for me to actually learn to write hardware.",
+          { type: "subheading", text: "One module at a time" },
+          "I built the CPU in small pieces, each in its own numbered experiment folder, and tested each one before moving on:",
+          {
+            type: "list",
+            items: [
+              "01 LED counter: My first Verilog module. I utilized the 6 LEDs on the board to count up to some number. I also learned how to manipulate clock speeds so the counting would be visible to the human eye.",
+              "02 Step button: one LED change per button press, which took a two-flip-flop synchronizer, a debouncer (about every 20 ms), and an edge detector.",
+              "03 ALU: an 8-bit adder-subtractor built from eight 1-bit adder-subtractors, with carry and zero flags. Subtraction uses two's complement. This was my first testbench using Icarus Verilog.",
+              "04 Register: an 8-bit register with reset and load enable, used three times in the CPU (A, B, and OUT).",
+              "05 Program counter: a 4-bit counter that can reset, increment, or load a jump address.",
+              "06 Memory: 16 bytes of RAM preloaded from a .hex program file. Instructions and data share the same memory.",
+              "07 Instruction register: holds the current instruction and splits it into a 4-bit opcode and a 4-bit operand.",
+              "08 Datapath/CPU: This part is where I connect all of the previous modules together.",
+              "09 Control unit: the CPU's brain, which drives the datapath through a fetch-decode-execute cycle.",
+            ],
+          },
+          { type: "subheading", text: "Putting the CPU together" },
+          "Once every part worked, I copied them into one cpu folder, renamed everything to a consistent and generic naming scheme, and re-ran every testbench to make sure nothing broke. Then I designed the instruction set. Each instruction is one byte: a 4-bit opcode followed by a 4-bit operand, which is either a memory address or a small number.",
+          {
+            type: "table",
+            headers: ["Opcode", "Instruction", "What it does"],
+            rows: [
+              ["0", "NOP", "Do nothing"],
+              ["1", "LDA addr", "Load A with the value stored at that address"],
+              ["2", "LDI n", "Load A with the number itself"],
+              [
+                "4",
+                "ADD addr",
+                "A = A + memory value (updates carry and zero flags)",
+              ],
+              ["5", "SUB addr", "A = A − memory value (updates flags)"],
+              ["8", "STA addr", "Store A into memory"],
+              ["A", "JMP addr", "Jump to that instruction"],
+              ["B", "JC addr", "Jump only if the carry flag is set"],
+              ["C", "JZ addr", "Jump only if the zero flag is set"],
+              ["E", "OUT", "Copy A to the output register (the LEDs)"],
+              ["F", "HLT", "Stop the CPU"],
+            ],
+          },
+          "In the datapath, two multiplexers route the data. The address mux chooses whether memory looks at the program counter (to fetch an instruction) or at the instruction's operand (to read or write data). The A-mux chooses whether register A loads from memory, the ALU, or the operand.",
+          {
+            type: "image",
+            src: "cpu_block_diagram.svg",
+            caption:
+              "Module-level block diagram of my CPU: every Verilog module and the wires that connect them (click to open full size)",
+          },
+          "Before writing the control unit, I drove every control signal by hand in a testbench, one clock tick at a time, to run a three-instruction program: LDA 14, ADD 15, OUT. The output was 0a in hex, which is 7 + 3 = 10. Doing it by hand is how I figured out exactly which signals each instruction needs on each step. As you could imagine, this is a slow task.",
+          "Then I wrote the control unit, the CPU's brain. A step counter moves each instruction through a fetch step (read the instruction at the program counter, load it into the instruction register, advance the program counter) and then one or two execute steps. A decoder turns the opcode and step number into control signals. JC and JZ only jump when their flag is set, and HLT freezes the step counter.",
+          { type: "subheading", text: "Running it on the board" },
+          "A top module connects the CPU to the board's real pins: the 27 MHz clock, a reset button, and the 6 LEDs. At full speed the CPU would finish its program in microseconds, so I added a clock enable: a counter sends a one-clock pulse every 0.5 seconds, and the control unit only takes a step on that pulse. Everything still runs on one real clock, which is the correct FPGA practice instead of building a homemade slow clock.",
+        ],
+      },
+      {
+        heading: "Problems Along the Way",
+        paragraphs: [
+          "Most of my time went into debugging, and almost every bug taught me something:",
+          {
+            type: "list",
+            items: [
+              "Button bounce: releasing the button caused double presses. Fixed with a synchronizer, debouncer, and edge detector.",
+              "Width mismatches: Some variables/wires need more than 1 bit and Verilog doesn't warn you if you don't declare them properly. I learned to declare every width carefully.",
+              "Stale simulations: after a failed compile, the simulator ran the old compiled file, so results didn't match my code. Now I delete the old file and check for compile errors first.",
+              "Unknown values: a missing reset in a testbench made every register x (unknown).",
+              "Typos: I would often misspell variable names or wire modules incorrectly; even these small errors can mess up the entire design.",
+              "A frozen program counter: a leftover enable input on the program counter was never connected, so it never moved. I found it by running the actual files and tracing the signal.",
+              '"Nothing is happening": Sometimes programs that utilize LEDs don\'t show any output. This had to do with the fact that the LEDs are active low and some binary numbers are not visible on six LEDs.',
+              "Reset polarity: I had to check on the real board which way the reset button reads.",
+            ],
+          },
         ],
       },
       {
         heading: "The Outcome",
         paragraphs: [
-          "PLACEHOLDER",
+          "The CPU works. In simulation it passed the add test (7 + 3 = 0a) and ran a counter program: load 0, then loop through output, add 1, jump out when the carry flag is set, and jump back. It counted up, the carry flag triggered the exit on overflow, and HLT stopped the CPU, which proved that loops and conditional jumps work.",
+          "On the real board, the LEDs count up in binary at about one count every 4.5 seconds, since each loop is 9 steps at 0.5 seconds per step. The board only has 6 LEDs, so they show the lower 6 bits and wrap around 4 times before the CPU reaches 255 and halts.",
+          "Compared to my pitch, I reached the core goal, a CPU I designed running on real hardware, but not everything. I started the 3D-printed enclosure in Onshape using the board's 3D model, but I put it aside to focus on getting the CPU working, and I haven't measured the clock with an oscilloscope yet. UART output, my stretch goal, is still future work. Looking back, changing the scope was the right call: learning Verilog, building each part, and debugging real hardware took up most of the time this semester.",
         ],
       },
       {
-        heading: "What I Learned",
+        heading: "ECE Skills I Gained",
         paragraphs: [
-          "PLACEHOLDER",
+          {
+            type: "list",
+            items: [
+              "Hardware description in Verilog: modules, wires vs. registers, combinational vs. clocked logic, and generate loops.",
+              "Digital logic design: full adders, ripple carry, two's complement subtraction, multiplexers, registers, and flags.",
+              "Computer architecture: fetch, decode, and execute, instruction set design, datapath vs. control unit, and memory.",
+              "Verification: writing testbenches, simulating with Icarus Verilog, reading waveforms, and debugging unknown (x) values.",
+              "FPGA workflow: synthesis, place and route, pin constraint files, I/O voltage standards, and programming a board.",
+              "Real-hardware problems: button bounce, synchronizing outside signals, active-low LEDs, and clock enables instead of divided clocks.",
+              "Tools: Git and GitHub, WSL, and Onshape.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Final Thoughts",
+        paragraphs: [
+          "By the end of this project, I was proud of what I completed. Even though I did not complete the final part of the project, which was designing a case for the FPGA board, I was still satisfied with the work I had done on the programming side as that was the primary objective for this project. This project gave me more interest in the thread I had initially considered diving into: Computer Hardware and Emerging Architectures. While designing the 8-bit processor, my ambition towards my goal of designing a new innovative processor was rekindled with stronger kindling.",
+          "One of the main things I learned during this experience that I will take to other designs or extensions to this project is to be deliberate and careful when writing designs and code. Throughout the project, there were fatal errors that had a root cause of spelling errors or many standards that I had not accounted for and learned when designing.",
+          "I have given thought to extending this project for either a future project or simply as a passion project. When I do make an extension to this project, I hope to give my processor the ability to write to a terminal and a more ambitious goal is to design a GPU to complement the CPU. Overall, I really enjoyed this project and hope to have exciting projects in the future like what I had done for this project over the last three months.",
         ],
       },
     ],
     gallery: [
-      // { src: "discovery_1.jpg", caption: "Our prototype on the bench (photo by me)" },
+      {
+        src: "board_counting.mp4",
+        caption:
+          "My CPU running the counter program on the Tang Nano 20K, counting in binary on the LEDs (video by me)",
+      },
+      {
+        src: "enclosure_cad.png",
+        caption:
+          "The enclosure I started in Onshape around the board's 3D model (unfinished)",
+      },
+      {
+        src: "waveform.png",
+        caption:
+          "Simulation waveform from my CPU testbench, showing the clock, control signals, and register values over time",
+        wide: true,
+      },
     ],
+    // A local file in src/assets/images/projects/ (e.g. "board_counting.mp4")
+    // or a YouTube embed URL. Leave "" to hide.
     video: "",
+    videoCaption: "My CPU counting in binary on the board's LEDs (video by me)",
     links: [
-      // { name: "Presentation Slides", url: "https://..." },
+      {
+        name: "Source Code on GitHub",
+        url: "https://github.com/MiloPelle/fpga-computer",
+      },
     ],
   },
 ];

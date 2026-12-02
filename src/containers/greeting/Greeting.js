@@ -4,7 +4,6 @@ import SocialMedia from "../../components/socialMedia/SocialMedia";
 import Button from "../../components/button/Button";
 import { greeting } from "../../portfolio";
 import { Fade } from "react-reveal";
-import FeelingProud from "./FeelingProud";
 
 export default function Greeting(props) {
   const theme = props.theme;
@@ -32,16 +31,26 @@ export default function Greeting(props) {
               <div className="portfolio-repo-btn-div greeting-buttons">
                 <Button text="About Me" href="/about" theme={theme} />
                 <Button text="View Resume" href="/resume" theme={theme} />
-                <Button text="Featured Projects" href="/projects" theme={theme} />
+                <Button
+                  text="Featured Projects"
+                  href="/projects"
+                  theme={theme}
+                />
               </div>
             </div>
           </div>
           <div className="greeting-image-div">
-            {/* <img
-							alt="saad sitting on table"
-							src={require("../../assets/images/feelingProud.svg")}
-						></img> */}
-            <FeelingProud theme={theme} />
+            <div
+              className="greeting-photo-frame"
+              style={{ "--frame-accent": theme.highlight }}
+            >
+              <img
+                className="greeting-photo"
+                src={require("../../assets/images/milo_desk.jpg")}
+                alt="Milo at his desk with Verilog code, a 3D model of the Tang Nano FPGA board, and a simulation waveform on screen"
+                style={{ borderColor: theme.imageHighlight }}
+              />
+            </div>
           </div>
         </div>
       </div>
