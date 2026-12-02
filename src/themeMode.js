@@ -9,7 +9,7 @@ export const ThemeModeContext = React.createContext({
 
 const STORAGE_KEY = "theme-mode";
 
-// Saved choice first, then the visitor's system setting, then light.
+// Saved choice first; otherwise everyone starts in light mode.
 export function getInitialIsDark() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -18,10 +18,7 @@ export function getInitialIsDark() {
   } catch (e) {
     // storage blocked (private mode etc.): fall through
   }
-  return Boolean(
-    window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-  );
+  return false;
 }
 
 export function saveIsDark(isDark) {

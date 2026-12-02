@@ -207,7 +207,9 @@ export const blueDarkTheme = {
   compImgHighlight: "#1B2A41",
   jacketColor: "#2E5C9A",
   headerColor: "#4BA3E355",
-  splashBg: "#0B1424",
+  // Lighter blue circle so it stands out from the dark page, with a light logo on top
+  splashBg: "#1D3D73",
+  splashText: "#E3EEFF",
 };
 
 export const chosenTheme = blueTheme;
